@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PumpKing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid #222222;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.6em;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .header h1 a {
+            color: #ff0000;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .header h1 a:hover {
+            color: #ff4d4d;
+        }
+
+        nav {
+            float: right;
+        }
+
+        nav a {
+            color: #aaaaaa;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        .section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.8em;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        .section h2 .ref-link {
+            color: #00ff00;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .section h2 .ref-link:hover {
+            color: #ff0000;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            color: #bbbbbb;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .section p strong {
+            color: #ffffff;
+        }
+
+        .section p .highlight {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        ul li {
+            font-size: 1.1em;
+            color: #ffffff;
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #00ff00;
+            text-align: left;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        ul li:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        ul li strong {
+            color: #ffffff;
+        }
+
+        ul li .highlight {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 6rem 0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 1rem 2.5rem;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 2.5rem 0;
+            text-align: center;
+            border-top: 1px solid #222222;
+        }
+
+        .footer p {
+            color: #aaaaaa;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                float: none;
+                margin-top: 1rem;
+            }
+            nav a {
+                margin: 0 1.2rem;
+            }
+            .section h2 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="background-canvas"></canvas>
+    <header class="header">
+        <div class="container">
+            <h1><a href="https://t.me/PumpKingBundlerBot?start=BZEqFW" target="_blank">PumpKing</a></h1>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#join">Join</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="section">
+            <div class="container">
+                <h2>What is <a href="https://t.me/PumpKingBundlerBot?start=BZEqFW" class="ref-link" target="_blank">PumpKing</a>?</h2>
+                <p>PumpKing is a Telegram bot for <strong>secure memecoin launches</strong> on <span class="highlight">Solana's Pump.fun</span>. Since <strong>October 2024</strong>, it empowers <span class="highlight">40,000+ users</span> to create tokens and <strong>profit</strong> with confidence. <strong>Unlimited successful PumpFun and Bonk launches</strong> with <span class="highlight">no subscription needed</span>.</p>
+            </div>
+        </section>
+
+        <section id="benefits" class="section">
+            <div class="container">
+                <h2>Why Use PumpKing?</h2>
+                <ul>
+                    <li><strong>Beat Snipers:</strong> Auto-buy from <span class="highlight">multiple wallets</span> to <strong>secure</strong> your launch.</li>
+                    <li><strong>Instant Profits:</strong> Sell all tokens in <span class="highlight">one transaction</span> to <strong>lock gains</strong>.</li>
+                    <li><strong>Flexible Plans:</strong> <span class="highlight">1% trade fee</span> or PRO subscription (<span class="highlight">1.5 SOL/week</span>, <span class="highlight">6 SOL/month</span>, <span class="highlight">9 SOL lifetime</span>) with <strong>zero fees</strong>.</li>
+                    <li><strong>Proven Scale:</strong> <span class="highlight">Earn consistently</span> with a trusted tool for memecoin creators.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="join" class="section hero">
+            <div class="container">
+                <h2><strong>Launch Your Memecoin Today</strong></h2>
+                <p>Join the <span class="highlight">revolution</span> and start <strong>profiting now</strong>.</p>
+                <a href="https://t.me/PumpKingBundlerBot?start=BZEqFW" class="btn-primary" target="_blank">Join PumpKing Bot</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PumpKing. <a href="https://x.com/PumpKingBundler">X</a> | <a href="https://t.me/PumpKingSol">Telegram</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Плавный скролл к разделам
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Анимация появления секций
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+
+            // Улучшенный живой фон
+            const canvas = document.getElementById('background-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = Math.max(document.body.scrollHeight, window.innerHeight);
+            }
+
+            resizeCanvas();
+
+            const particles = [];
+            const particleCount = 80;
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.3 - 0.15;
+                    this.speedY = Math.random() * 0.3 - 0.15;
+                    this.opacity = Math.random() * 0.3 + 0.2;
+                    this.color = Math.random() > 0.5 
+                        ? `rgba(255, ${Math.random() * 50 + 50}, 0, ${this.opacity})`
+                        : `rgba(0, ${Math.random() * 50 + 50}, 255, ${this.opacity})`;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                    this.opacity = Math.random() * 0.3 + 0.2;
+                }
+
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function drawWaves() {
+                ctx.fillStyle = 'rgba(0, 255, 0, 0.03)';
+                for (let i = 0; i < canvas.height; i += 15) {
+                    const waveOffset = Math.sin((Date.now() * 0.0008 + i * 0.03) * 0.6) * 40;
+                    ctx.fillRect(0, i, canvas.width + waveOffset, 8);
+                }
+
+                ctx.fillStyle = 'rgba(255, 0, 0, 0.03)';
+                for (let i = 0; i < canvas.width; i += 15) {
+                    const waveOffset = Math.cos((Date.now() * 0.0008 + i * 0.03) * 0.6) * 40;
+                    ctx.fillRect(i, 0, 8, canvas.height + waveOffset);
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawWaves();
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('scroll', resizeCanvas);
+        });
+    </script>
+</body>
+</html>
